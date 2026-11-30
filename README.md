@@ -53,6 +53,7 @@ Reddit thread -> extension -> CSV -> clean text -> split into sentences -> find 
 3. **Find aspects.** A rule-based extractor (`src/opinion_owl/aspect_patterns.py`) spots words like "8gb, ram" or "fans, loud" and maps them to one clean aspect name such as `ram` or `noise`.
 4. **Classify.** Each (aspect, sentence) pair goes to the fine-tuned DeBERTa-v3 model, which predicts negative, neutral or positive with a confidence.
 5. **Summarise.** Predictions below the confidence threshold are ignored. The rest are counted per aspect and turned into a verdict, a chart, a short "Commenters say" paragraph and example quotes.
+<img width="1021" height="521" alt="image" src="https://github.com/user-attachments/assets/50307714-07b3-4b9e-8304-f56919938ec6" />
 
 ---
 
@@ -84,8 +85,10 @@ streamlit run app.py
 ```
 
 1. Upload the CSV exported by the extension. It needs a `text` column.
-2. Choose the settings in the sidebar.
-3. Press **Analyse CSV**.
+   <img width="1019" height="223" alt="image" src="https://github.com/user-attachments/assets/8463f7c0-2739-4de3-9c25-03d2b0cd0d5a" />
+
+3. Choose the settings in the sidebar.
+4. Press **Analyse CSV**.
 
 **Settings**
 
@@ -98,9 +101,13 @@ streamlit run app.py
 **What you get**
 
 - Four counters: comments, aspect mentions, aspects shown and low-confidence predictions ignored.
+  <img width="1016" height="244" alt="image" src="https://github.com/user-attachments/assets/62fc3198-756d-4524-b540-c899d8770932" />
+
 - A **"Commenters say"** paragraph. It is a template filled in from the verdicts, not text written by a language model.
 - Aspect chips with a trend arrow. Select one to see its counts, a one-line summary and the best quotes, with the matched words highlighted.
 - A stacked bar chart and a table of the positive, neutral and negative share per aspect.
+  <img width="994" height="657" alt="image" src="https://github.com/user-attachments/assets/79e0ffc4-1ff7-4448-a47c-93c6ecc39ede" />
+
 - The most repeated two- and three-word phrases, coloured by the average sentiment of the comments that use them.
 - A button to download every prediction as a CSV.
 
